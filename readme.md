@@ -8,13 +8,13 @@ Dockerizado, com configuração de clocks da GPU e inicialização automática.
 O projeto suporta os mineradores configurados em `miners/` e selecionados pelas
 variáveis de ambiente da aplicação. Atualmente, os perfis disponíveis são:
 
-- **Alpha-Miner**;
-- **Cryptix-Miner**;
-- **Fl4shminer**;
-- **GMiner**;
-- **OggMiner**;
-- **SRB-Miner Multi**;
-- **Wildrid Multi**;
+- [**Alpha-Miner**](https://github.com/AlphaMine-Tech/alpha-miner);
+- [**Cryptix-Miner**](https://github.com/cryptix-network/cryptix-miner);
+- [**Fl4shminer**](https://github.com/Fl4sh9174/Fl4shMiner);
+- [**GMiner**](https://github.com/develsoftware/GMinerRelease);
+- [**OggMiner**](https://github.com/Oggchain/OggPoW-Miner);
+- [**SRB-Miner Multi**](https://github.com/doktor83/SRBMiner-Multi);
+- [**Wildrid Multi**](https://github.com/andru-kun/wildrig-multi);
 
 Cada minerador deve ser usado com um algoritmo e uma carteira compatíveis com a
 rede escolhida. Consulte a configuração do respectivo perfil antes de iniciar.
