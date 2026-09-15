@@ -1,7 +1,7 @@
 #!/bin/bash
 
 
-docker_run_fl4shminer() {
+docker_run_fl4shminer_CPAY() {
     set -e;
     local VERSION_TAG="$1";
 
@@ -15,7 +15,7 @@ docker_run_fl4shminer() {
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
 	  pearl-multiminerador:latest \
-	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "${WALLET_CPAY}"
+	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "CPAY" "${WALLET_CPAY}" "${WORKER_NAME}"
 
 	# docker run -d \
 	#   --name pearl-miner \
@@ -34,4 +34,66 @@ docker_run_fl4shminer() {
 
 	    #cryptix:qzfsfy9glm4prqlqxas7t7t3ypgat47zkgmedxwltr9xwyhpvp2kgdh8nslge CPAY
 	    #cryptix:qqzfpzzzv66vjfyru6r9nfz9lxxkht72t4wdvu4tsfs96r89rumvqf6j3eaae SafeTrade
+}
+
+docker_run_fl4shminer_NOID() {
+    set -e;
+    local VERSION_TAG="$1";
+
+	sudo nvidia-smi --lock-gpu-clocks=2505; # NOIDwname
+	sudo nvidia-smi --lock-memory-clocks=810; # NOID
+
+	docker run -d \
+	  --name pearl-miner \
+	  --restart unless-stopped \
+	  --ipc=host \
+	  --gpus all \
+	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+	  pearl-multiminerador:latest \
+	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "NOID" "${WALLET_NOID}" "${WORKER_NAME}"
+}
+
+docker_run_fl4shminer_QUAN() {
+    set -e;
+    local VERSION_TAG="$1";
+
+	# Core Clock Offset: 300 MHz
+	# Lock Core Clock: 2505 MHz
+	# Lock Memory Clock: 810 MHz
+	# Hashrate: ±1160 MH/s
+	# Consumo: 320 W
+
+	# sudo nvidia-smi --lock-gpu-clocks=2505; # QUAN
+	sudo nvidia-smi --lock-memory-clocks=810; # QUAN
+	
+	# Usando "Offset" de uma forma diferente
+	sudo nvidia-smi --lock-gpu-clocks=2505,2805;
+	sudo nvidia-smi -pl 350;
+
+
+	docker run -d \
+	  --name pearl-miner \
+	  --restart unless-stopped \
+	  --ipc=host \
+	  --gpus all \
+	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+	  pearl-multiminerador:latest \
+	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "QUAN" "${WALLET_QUAN}" "${WORKER_NAME}"
+}
+
+
+docker_run_fl4shminer() {
+	set -e;
+	local VERSION_TAG="$1";
+	local ALGORITHM="${2:-CPAY}";  # Default to CPAY if not specified
+
+	if [ "$ALGORITHM" == "CPAY" ]; then
+		docker_run_fl4shminer_CPAY "${VERSION_TAG}";
+	elif [ "$ALGORITHM" == "NOID" ]; then
+		docker_run_fl4shminer_NOID "${VERSION_TAG}";
+	elif [ "$ALGORITHM" == "QUAN" ]; then
+		docker_run_fl4shminer_QUAN "${VERSION_TAG}";
+	else
+		echo "Algoritmo não suportado: ${ALGORITHM}";
+	fi
 }

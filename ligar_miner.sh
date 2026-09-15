@@ -12,6 +12,8 @@ WALLET_PRL="prl1pkeapkq4t0yudgyxqsmev5tzgrst2w4lspjrsfx2evuxv84zks6vsnfe5v4" # S
 WALLET_MDL="mdl1pprpse62zvnexs6ra6tsuhu5qg2sp8k9qqsun8nlpfqw0uw6e3nkqk997vp" # Local
 WALLET_OGG="0xE4d27f9605F650C7d264A2c87972F9cA6F18f2b1" # Local
 # WALLET_OGG="0x2D45fe37C8427D47F843d21bD9ca70e6EaC84A88" # nonkyc
+WALLET_NOID="??" # SafeTrade
+WALLET_QUAN="qzoSswcbTSMBvWwUmMWPjq3AKiRv9hGA6uCDzwic1w1ZYdZZu" # SafeTrade
 
 
 echo "=== 1. Aplicando Otimizações na RTX 4090 ==="
@@ -80,7 +82,11 @@ echo "=== 4. Iniciando o minerador ==="
 ## CPAY
 # docker_run_cryptix_miner "0.2.10" # -- TODO: Download local
 # docker_run_fl4shminer "v1.2.4" # -- TODO: Download local
-docker_run_fl4shminer "v1.3.1"
+# docker_run_fl4shminer "v1.3.1"
+# docker_run_fl4shminer "v1.4.1"
+
+## QUAN
+docker_run_fl4shminer "v1.4.1" "QUAN"
 
 ## RVN
 # docker_run_srbminer "3.5.4" "RVN" # -- TODO: Download local
