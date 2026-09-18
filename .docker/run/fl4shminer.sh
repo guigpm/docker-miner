@@ -41,7 +41,7 @@ case "${__ALGORITHM}" in
     "NOID")
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
             --algo noid \
-            --pool "stratum+ssl://eu.innovlab.cc:19601" \
+            --pool "stratum+ssl://us.innovlab.cc:19601" \
             --wallet "${__WALLET}.${WORKER_NAME}" \
             -pass x
         ;;

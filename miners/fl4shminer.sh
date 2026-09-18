@@ -40,7 +40,7 @@ docker_run_fl4shminer_NOID() {
     set -e;
     local VERSION_TAG="$1";
 
-	sudo nvidia-smi --lock-gpu-clocks=2505; # NOIDwname
+	sudo nvidia-smi --lock-gpu-clocks=2505; # NOID
 	sudo nvidia-smi --lock-memory-clocks=810; # NOID
 
 	docker run -d \
@@ -64,11 +64,12 @@ docker_run_fl4shminer_QUAN() {
 	# Consumo: 320 W
 
 	# sudo nvidia-smi --lock-gpu-clocks=2505; # QUAN
-	sudo nvidia-smi --lock-memory-clocks=810; # QUAN
+	# sudo nvidia-smi --lock-memory-clocks=810; # QUAN
 	
 	# Usando "Offset" de uma forma diferente
 	sudo nvidia-smi --lock-gpu-clocks=2505,2805;
-	sudo nvidia-smi -pl 350;
+	sudo nvidia-smi -pl 330;
+	sudo nvidia-smi --lock-memory-clocks=5001; # necessário para o restante do sistema
 
 
 	docker run -d \
