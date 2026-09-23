@@ -39,9 +39,14 @@ case "${__ALGORITHM}" in
             --wallet "${__WALLET}"
         ;;
     "NOID")
+        # pool="stratum+ssl://us.innovlab.cc:19601";
+        # pool="stratum+ssl://us2.innovlab.cc:19601";
+        pool="stratum+ssl://eu.innovlab.cc:19601";
+        # pool="stratum+ssl://eu2.innovlab.cc:19601";
+
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
             --algo noid \
-            --pool "stratum+ssl://us.innovlab.cc:19601" \
+            --pool "${pool}" \
             --wallet "${__WALLET}.${WORKER_NAME}" \
             -pass x
         ;;
@@ -49,6 +54,13 @@ case "${__ALGORITHM}" in
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
             --algo quantus \
             --pool "stratum+tcp://qtc.kryptex.network:7049" \
+            --wallet "${__WALLET}.${WORKER_NAME}" \
+            -pass x
+        ;;
+    "PRL")
+        unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
+            --algo pearlhash \
+            --pool "prl-us.kryptex.network:7048" \
             --wallet "${__WALLET}.${WORKER_NAME}" \
             -pass x
         ;;

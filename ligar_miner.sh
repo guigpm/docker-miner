@@ -14,6 +14,7 @@ WALLET_OGG="0xE4d27f9605F650C7d264A2c87972F9cA6F18f2b1" # Local
 # WALLET_OGG="0x2D45fe37C8427D47F843d21bD9ca70e6EaC84A88" # nonkyc
 WALLET_NOID="o16pxnqryt5agx9v29qmc5fmtdyph4v595lxzryd889u3rahevpynsmfmdnk" # SafeTrade - Minimum Deposit Amount: 10 NOID
 WALLET_QUAN="qzoSswcbTSMBvWwUmMWPjq3AKiRv9hGA6uCDzwic1w1ZYdZZu" # SafeTrade - Minimum Deposit Amount: 0.1 QUANTUS
+WALLET_CSD="0x0c5f9ceb0479b5545bf0abb9c62960e2a5ae21af" # SafeTrade - Minimum Deposit Amount: 1 PRL
 
 
 echo "=== 1. Aplicando Otimizações na RTX 4090 ==="
@@ -52,7 +53,7 @@ sudo nvidia-smi --lock-memory-clocks=5001 # CPAY
 #sudo nvidia-smi --reset-memory-clocks
 
 
-echo "=== 2. Build do Docker Image do Minerador ==="
+echo "=== 2. Build do Docker Image do Minerador ==="5
 # Remove o contêiner antigo se ele já existir para evitar erros
 docker rm -f pearl-miner 2>/dev/null
 
@@ -83,10 +84,13 @@ echo "=== 4. Iniciando o minerador ==="
 # docker_run_cryptix_miner "0.2.10" # -- TODO: Download local
 # docker_run_fl4shminer "v1.2.4" # -- TODO: Download local
 # docker_run_fl4shminer "v1.3.1"
-# docker_run_fl4shminer "v1.4.1" "CPAY"
+# docker_run_fl4shminer "v1.4.4" "CPAY"
 
 ## QUAN
-docker_run_fl4shminer "v1.4.1" "QUAN"
+# docker_run_fl4shminer "v1.4.4" "QUAN"
+
+## NOID
+# docker_run_fl4shminer "v1.4.4" "NOID"
 
 ## RVN
 # docker_run_srbminer "3.5.4" "RVN" # -- TODO: Download local
@@ -98,6 +102,7 @@ docker_run_fl4shminer "v1.4.1" "QUAN"
 # docker_run_alpha_miner "latest" # -- TODO: Download local
 # docker_run_alpha_miner_direct "1.7.7" # -- TODO: Download local
 # docker_run_alpha_miner_direct "latest" # -- TODO: Download local
+docker_run_fl4shminer "latest" "PRL"
 
 ## OGG
 # docker_run_gminer "3.44" "OGG" # -- TODO: Download local
