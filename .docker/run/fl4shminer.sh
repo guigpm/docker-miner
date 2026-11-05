@@ -39,9 +39,9 @@ case "${__ALGORITHM}" in
             --wallet "${__WALLET}"
         ;;
     "NOID")
-        # pool="stratum+ssl://us.innovlab.cc:19601";
+        pool="stratum+ssl://us.innovlab.cc:19601";
         # pool="stratum+ssl://us2.innovlab.cc:19601";
-        pool="stratum+ssl://eu.innovlab.cc:19601";
+        # pool="stratum+ssl://eu.innovlab.cc:19601";
         # pool="stratum+ssl://eu2.innovlab.cc:19601";
 
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
@@ -60,7 +60,7 @@ case "${__ALGORITHM}" in
     "PRL")
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
             --algo pearlhash \
-            --pool "prl-us.kryptex.network:7048" \
+            --pool "prl-br.kryptex.network:7048" \
             --wallet "${__WALLET}.${WORKER_NAME}" \
             -pass x
         ;;

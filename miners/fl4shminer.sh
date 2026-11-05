@@ -97,18 +97,18 @@ docker_run_fl4shminer_PRL() {
 	set -e;
 	local VERSION_TAG="$1";
 
-	# Core Clock Offset: 250 MHz
+	# Core Clock Offset: +250 MHz
 	# Lock Core Clock: 2490 MHz
-	# Lock Memory Clock: 5001 MHz
-	# Hashrate: ±312,5 TH/s
-	# Consumo: 405 W
+	# Lock Memory Clock: 810 MHz
+	# Hashrate: ±306 TH/s
+	# Consumo: 311 W
 
 	# sudo nvidia-smi --lock-gpu-clocks=2610; # PRL
 	# sudo nvidia-smi --lock-memory-clocks=5001; # PRL
 	
 	# Usando "Offset" de uma forma diferente
-	sudo nvidia-smi --lock-gpu-clocks=2505,2805;
-	sudo nvidia-smi -pl 415;
+	sudo nvidia-smi --lock-gpu-clocks=2490,2750;
+	sudo nvidia-smi -pl 325;
 	sudo nvidia-smi --lock-memory-clocks=5001; # necessário para o restante do sistema
 
 

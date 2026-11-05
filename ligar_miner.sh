@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e;
 
+__ALGORITHM="${1:-QUAN}";  # Default to QUAN if not specified
+
 API_PORT="20080"
 
 WORKER_NAME="multi-zd01"
@@ -15,7 +17,10 @@ WALLET_OGG="0xE4d27f9605F650C7d264A2c87972F9cA6F18f2b1" # Local
 WALLET_NOID="o16pxnqryt5agx9v29qmc5fmtdyph4v595lxzryd889u3rahevpynsmfmdnk" # SafeTrade - Minimum Deposit Amount: 10 NOID
 WALLET_QUAN="qzoSswcbTSMBvWwUmMWPjq3AKiRv9hGA6uCDzwic1w1ZYdZZu" # SafeTrade - Minimum Deposit Amount: 0.1 QUANTUS
 WALLET_CSD="0x0c5f9ceb0479b5545bf0abb9c62960e2a5ae21af" # SafeTrade - Minimum Deposit Amount: 1 PRL
+WALLET_CLORE="0x5778ded826b718ec7fcb76df2ae5376d4752ac62" # SafeTrade (ETH) - Minimum Deposit Amount: 1000 CLORE
 
+HIVE_PASS="" # HiveOS
+HIVE_TOKEN="" # HiveOS
 
 echo "=== 1. Aplicando Otimizações na RTX 4090 ==="
 # Ativa o modo de persistência do driver
@@ -78,19 +83,23 @@ fi
 echo "=== 4. Iniciando o minerador ==="
 # Escolha o minerador desejado e a versão correspondente
 
+docker_run_fl4shminer "latest" "${__ALGORITHM}"
+# docker_run_HiveOS
+
+
 # docker_run_srbminer_list_devices "3.5.4" # -- TODO: Download local
 
 ## CPAY
 # docker_run_cryptix_miner "0.2.10" # -- TODO: Download local
 # docker_run_fl4shminer "v1.2.4" # -- TODO: Download local
 # docker_run_fl4shminer "v1.3.1"
-# docker_run_fl4shminer "v1.4.4" "CPAY"
+# docker_run_fl4shminer "latest" "CPAY"
 
 ## QUAN
-# docker_run_fl4shminer "v1.4.4" "QUAN"
+# docker_run_fl4shminer "latest" "QUAN"
 
 ## NOID
-# docker_run_fl4shminer "v1.4.4" "NOID"
+# docker_run_fl4shminer "latest" "NOID"
 
 ## RVN
 # docker_run_srbminer "3.5.4" "RVN" # -- TODO: Download local
@@ -102,7 +111,7 @@ echo "=== 4. Iniciando o minerador ==="
 # docker_run_alpha_miner "latest" # -- TODO: Download local
 # docker_run_alpha_miner_direct "1.7.7" # -- TODO: Download local
 # docker_run_alpha_miner_direct "latest" # -- TODO: Download local
-docker_run_fl4shminer "latest" "PRL"
+# docker_run_fl4shminer "latest" "PRL"
 
 ## OGG
 # docker_run_gminer "3.44" "OGG" # -- TODO: Download local
