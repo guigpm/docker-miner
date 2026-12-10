@@ -18,6 +18,6 @@ docker_run_oggminer() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	    /miners/run/oggminer.sh "${VERSION_TAG}" "${WALLET_OGG}" "${WORKER_NAME}"
 }

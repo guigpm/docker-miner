@@ -4,6 +4,9 @@ set -e;
 __ALGORITHM="${1:-QUAN}";  # Default to QUAN if not specified
 __VERSION_TAG="${2:-latest}";  # Default to latest if not specified
 
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "${project_dir}/.docker/image.sh"
+
 API_PORT="20080"
 
 WORKER_NAME="multi-zd01"
@@ -23,7 +26,18 @@ WALLET_CLORE="0x5778ded826b718ec7fcb76df2ae5376d4752ac62" # SafeTrade (ETH) - Mi
 HIVE_PASS="" # HiveOS
 HIVE_TOKEN="" # HiveOS
 
-echo "=== 1. Aplicando Otimizações na RTX 4090 ==="
+echo "=== 1. Baixando a imagem do Harbor ==="
+if ! docker pull "${PEARL_MINER_IMAGE}"; then
+    if ! docker image inspect "${PEARL_MINER_LOCAL_IMAGE}" >/dev/null; then
+        printf 'Falha no download do Harbor e imagem local indisponível: %s\n' "${PEARL_MINER_LOCAL_IMAGE}" >&2
+        exit 1
+    fi
+
+    PEARL_MINER_IMAGE="${PEARL_MINER_LOCAL_IMAGE}"
+    printf 'Falha no download do Harbor. Usando a imagem local %s.\n' "${PEARL_MINER_IMAGE}" >&2
+fi
+
+echo "=== 2. Aplicando Otimizações na RTX 4090 ==="
 # Ativa o modo de persistência do driver
 sudo nvidia-smi -pm 1
 
@@ -59,14 +73,12 @@ sudo nvidia-smi --lock-memory-clocks=5001 # CPAY
 #sudo nvidia-smi --reset-memory-clocks
 
 
-echo "=== 2. Build do Docker Image do Minerador ==="5
-# Remove o contêiner antigo se ele já existir para evitar erros
-docker rm -f pearl-miner 2>/dev/null
+container_id="$(docker ps --all --quiet --filter 'name=^/pearl-miner$')"
+if [ -n "${container_id}" ]; then
+    docker rm -f "${container_id}"
+fi
 
-cd ~/pearl-miner/
-
-#docker build --no-cache -t pearl-multiminerador .
-docker build -t pearl-multiminerador .
+cd -- "${project_dir}"
 
 
 echo "=== 3. Carregando scripts de mineradores ==="

@@ -40,7 +40,7 @@ docker_run_alpha_miner() {
 	  -e PEARL_POOL_PORT=5566 \
 	  -e PEARL_DIFFICULTY=524288 \
 	  -e PEARL_WORKER="${WORKER_NAME}" \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ./alpha-miner-${VERSION_TAG} \
 	    --pool stratum+tcp://us1.alphapool.tech:5566 \
 	    --failover-pools stratum+tcp://us2.alphapool.tech:5566 \

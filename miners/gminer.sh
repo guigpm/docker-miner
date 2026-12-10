@@ -14,7 +14,7 @@ docker_run_gminer_RVN() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ${gminer_local_folder}/miner \
 	    --algo kawpow \
 	    --server rvn.2miners.com:6060 \
@@ -34,7 +34,7 @@ docker_run_gminer_OGG() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ${gminer_local_folder}/miner \
 	    --algo progpow \
 	    --server stratum+tcp://pool.oggcoin.org:8008 \

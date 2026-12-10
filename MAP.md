@@ -2,7 +2,7 @@
 
 ## Inicialização e parada no host
 
-1. [ligar_miner.sh](ligar_miner.sh) recebe o algoritmo e a versão do Fl4shMiner nessa ordem. Os padrões na árvore de trabalho são `QUAN` e `latest`. O script define as variáveis usadas pelos perfis, aplica ajustes da RTX 4090, remove o contêiner `pearl-miner` e constrói a imagem `pearl-multiminerador` a partir de `~/pearl-miner`.
+1. [ligar_miner.sh](ligar_miner.sh) recebe o algoritmo e a versão do Fl4shMiner nessa ordem, com padrões `QUAN` e `latest`. O script tenta baixar a imagem `latest` do Harbor. Se o download falhar, verifica se a tag local existe. Se nenhuma imagem estiver disponível, sai antes de ajustar a GPU ou remover o contêiner `pearl-miner`.
 2. O script carrega as funções de [miners/](miners/), chama o perfil escolhido e acompanha os logs do contêiner com `docker logs -f`. As funções definem os argumentos do binário, os parâmetros específicos de GPU quando aplicáveis e as opções de `docker run`.
 3. [desligar_miner.sh](desligar_miner.sh) para `pearl-miner`, remove as travas de clock e restaura o limite de potência padrão. A opção `--docker-prune` executa a limpeza de recursos Docker não utilizados no host.
 
@@ -20,5 +20,6 @@
 ## Imagem, CI e documentação
 
 - O [Dockerfile](Dockerfile) parte do Ubuntu 24.04, inclui as dependências dos mineradores e copia [.docker/downloads/](.docker/downloads/) e [.docker/run/](.docker/run/) para `/miners/downloads` e `/miners/run`. O diretório de trabalho é `/miners` e o usuário de execução é `miners`.
-- O [workflow do GitHub Actions](.github/workflows/docker-image.yml) constrói a imagem em pushes e pull requests para `master`.
+- [.docker/image.sh](.docker/image.sh) define as referências `pearl-multiminerador:latest` e `harbor.mattioli.dev.br/miner/pearl-multiminerador:latest`. [build.sh](build.sh) atribui as duas tags durante o build e envia a tag do Harbor. [ligar_miner.sh](ligar_miner.sh) escolhe a referência disponível, que os perfis da imagem do projeto passam ao `docker run`.
+- O [workflow do GitHub Actions](.github/workflows/docker-image.yml) valida o build em pull requests para `master`. Em pushes para `master`, autentica-se no Harbor, instala o `regctl` e chama `build.sh` com `HARBOR_UPLOAD_CHUNK_BYTES` para enviar em blocos.
 - O [readme.md](readme.md) é o guia de requisitos e uso. Consulte a [memória](MEMORY.md) para o estado confirmado e o [TODO.md](TODO.md) para as pendências.

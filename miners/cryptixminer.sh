@@ -11,7 +11,7 @@ docker_run_cryptix_miner() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ./cryptix_miner_${VERSION_TAG}/cryptix-miner \
 	    -s "stratum+tcp://stratum.cryptix-network.org:13094" \
 	    --mining-address="${WALLET_CPAY}" \

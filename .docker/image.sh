@@ -1,0 +1,3 @@
+HARBOR_REGISTRY=harbor.mattioli.dev.br
+PEARL_MINER_LOCAL_IMAGE=pearl-multiminerador:latest
+PEARL_MINER_IMAGE="${HARBOR_REGISTRY}/miner/${PEARL_MINER_LOCAL_IMAGE}"

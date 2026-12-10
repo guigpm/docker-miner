@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ "master" ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   build:
@@ -15,4 +19,29 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build the Docker image
+      if: github.event_name == 'pull_request'
       run: docker build . --file Dockerfile --tag docker-miner:$(date +%s)
+    - name: Log in to Harbor
+      if: github.event_name == 'push'
+      env:
+        HARBOR_USERNAME: ${{ secrets.HARBOR_USERNAME }}
+        HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
+      run: |
+        : "${HARBOR_USERNAME:?Configure the HARBOR_USERNAME secret}"
+        : "${HARBOR_PASSWORD:?Configure the HARBOR_PASSWORD secret}"
+        source .docker/image.sh
+        printf '%s\n' "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" --username "$HARBOR_USERNAME" --password-stdin
+    - name: Install the registry client
+      if: github.event_name == 'push'
+      run: |
+        curl --fail --silent --show-error --location \
+          https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 \
+          --output "$RUNNER_TEMP/regctl"
+        printf '%s  %s\n' 5d29de7d03b04b50e03d7504bf57430d0d0cb434ffa126989b09960f1b0180e4 "$RUNNER_TEMP/regctl" | sha256sum --check
+        chmod +x "$RUNNER_TEMP/regctl"
+        printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+    - name: Build and publish to Harbor
+      if: github.event_name == 'push'
+      env:
+        HARBOR_UPLOAD_CHUNK_BYTES: '536870912'
+      run: ./build.sh

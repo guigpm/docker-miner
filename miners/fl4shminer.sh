@@ -14,7 +14,7 @@ docker_run_fl4shminer_CPAY() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "CPAY" "${WALLET_CPAY}" "${WORKER_NAME}"
 
 	# docker run -d \
@@ -23,7 +23,7 @@ docker_run_fl4shminer_CPAY() {
 	#   --ipc=host \
 	#   --gpus all \
 	#   -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	#   pearl-multiminerador:latest  bash -c "\
+	#   "${PEARL_MINER_IMAGE}"  bash -c "\
 	#     . /miners/downloads/fl4shminer.sh; \
 	# 	download_fl4shminer \"${VERSION_TAG}\"; \
 	# 	unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
@@ -60,7 +60,7 @@ docker_run_fl4shminer_NOID() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "NOID" "${WALLET_NOID}" "${WORKER_NAME}"
 }
 
@@ -89,7 +89,7 @@ docker_run_fl4shminer_QUAN() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "QUAN" "${WALLET_QUAN}" "${WORKER_NAME}"
 }
 
@@ -118,7 +118,7 @@ docker_run_fl4shminer_PRL() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	    /miners/run/fl4shminer.sh "${VERSION_TAG}" "PRL" "${WALLET_PRL}" "${WORKER_NAME}"
 }
 

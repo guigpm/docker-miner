@@ -26,7 +26,7 @@ docker_run_srbminer_PRL() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest bash -c "\
+	  "${PEARL_MINER_IMAGE}" bash -c "\
 	    . /miners/downloads/srbminer.sh; \
 		download_srbminer_custom \"${VERSION_TAG}\"; \
 	    unbuffer ${BIN_RUN} \
@@ -58,7 +58,7 @@ docker_run_srbminer_RVN() {
       -e GPU_ENABLE_LARGE_ALLOCATION=100\
       -e GPU_MAX_WORKGROUP_SIZE=1024 \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ${BIN_RUN} \
         --disable-cpu \
 		--algorithm kawpow \
@@ -82,7 +82,7 @@ docker_run_srbminer_OGG() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ${BIN_RUN} \
 	    --disable-cpu \
 	    --disable-gpu-opencl \
@@ -119,7 +119,7 @@ docker_run_srbminer_list_devices() {
 	  --ipc=host \
 	  --gpus all \
 	  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
-	  pearl-multiminerador:latest \
+	  "${PEARL_MINER_IMAGE}" \
 	  unbuffer ./srbminer_${VERSION_TAG}_custom/srbminer_custom_bin \
 		--list-devices
 }
