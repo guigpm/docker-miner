@@ -1,0 +1,6 @@
+# Pendências do Pearl Miner
+
+- [ ] Atualizar os exemplos de uso do [readme.md](readme.md). O guia usa `sh ./liga_miner.sh`, mas o script se chama `ligar_miner.sh`, requer Bash e recebe algoritmo e versão. Revisar também a lista de perfis para distinguir o WildRig Multi, que tem um [script de download](.docker/downloads/wildrig-multi.sh), dos mineradores selecionáveis pelo script de inicialização.
+- [ ] Revisar os comentários `TODO: Download local` em [ligar_miner.sh](ligar_miner.sh). Confirmar quais ainda se aplicam a SRBMiner-Multi, Cryptix-Miner, Fl4shMiner, GMiner e Alpha-Miner, pois já existem scripts de download em [.docker/downloads/](.docker/downloads/) e alguns perfis usam caminhos diferentes.
+- [ ] Verificar o primeiro uso de [ligar_miner.sh](ligar_miner.sh) em um host sem o contêiner `pearl-miner`. Com `set -e`, a falha em `docker rm -f pearl-miner` pode interromper a inicialização antes da construção da imagem.
+- [ ] Validar o fluxo Fl4shMiner em um host com GPU NVIDIA. Conferir a passagem de uma versão explícita e de `latest` entre [ligar_miner.sh](ligar_miner.sh) e o [script de download](.docker/downloads/fl4shminer.sh), e confirmar a conexão do modo `PRL` ao pool configurado no [script de execução](.docker/run/fl4shminer.sh).
