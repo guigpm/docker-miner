@@ -58,9 +58,12 @@ case "${__ALGORITHM}" in
             -pass x
         ;;
     "PRL")
+        pool="prl-br.kryptex.network:7048";
+        # pool="prl-us.kryptex.network:7048";
+
         unbuffer ./fl4shminer_${VERSION_TAG}/fl4shminer \
             --algo pearlhash \
-            --pool "prl-br.kryptex.network:7048" \
+            --pool "${pool}" \
             --wallet "${__WALLET}.${WORKER_NAME}" \
             -pass x
         ;;

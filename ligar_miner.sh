@@ -2,6 +2,7 @@
 set -e;
 
 __ALGORITHM="${1:-QUAN}";  # Default to QUAN if not specified
+__VERSION_TAG="${2:-latest}";  # Default to latest if not specified
 
 API_PORT="20080"
 
@@ -83,7 +84,7 @@ fi
 echo "=== 4. Iniciando o minerador ==="
 # Escolha o minerador desejado e a versão correspondente
 
-docker_run_fl4shminer "latest" "${__ALGORITHM}"
+docker_run_fl4shminer "${__VERSION_TAG}" "${__ALGORITHM}"
 # docker_run_HiveOS
 
 
