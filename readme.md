@@ -63,9 +63,13 @@ docker login harbor.mattioli.dev.br
 O script constrói `pearl-multiminerador:latest` no Docker local e publica a
 mesma imagem em `harbor.mattioli.dev.br/miner/pearl-multiminerador:latest`.
 Se o envio falhar, o script retorna erro e a tag local continua disponível.
-Se o Harbor responder com HTTP 413, instale o `regctl` e use
-`HARBOR_UPLOAD_CHUNK_BYTES=536870912 ./build.sh` para enviar em blocos de 512 MiB.
+Quando o `regctl` está instalado, o `build.sh` envia a imagem em blocos de
+512 MiB automaticamente, exibindo no terminal o progresso do envio por camada.
+A variável `HARBOR_UPLOAD_CHUNK_BYTES` é opcional e sobrescreve o tamanho do bloco.
+Sem o `regctl`, o script avisa e usa o `docker push` comum.
 O envio em blocos usa o login do Docker e precisa de espaço temporário para exportar a imagem.
+Imagens armazenadas no formato OCI pelo Docker usam o `regctl image copy` com barras
+de progresso; tar Docker clássico usa o `regctl image import`, sem barra.
 
 No GitHub Actions, pushes para `master` publicam essa tag em blocos. Configure os segredos
 `HARBOR_USERNAME` e `HARBOR_PASSWORD` para o workflow. Pull requests validam
